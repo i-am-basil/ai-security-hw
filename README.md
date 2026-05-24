@@ -72,13 +72,13 @@ python -m http.server 8000 --directory docs
 git init
 git add .
 git commit -m "AI security bot evaluation"
-git remote add origin https://github.com/YOUR_USER/ai-security-bot.git
+git remote add origin https://github.com/i-am-basil/ai-security-hw.git
 git push -u origin main
 ```
 
 Then in GitHub: **Settings → Pages → Build: GitHub Actions** (or source: `/docs` on main).
 
-Your site will be at `https://YOUR_USER.github.io/ai-security-bot/`
+Your site will be at `https://i-am-basil.github.io/ai-security-hw/`
 
 ### 5. Batch evaluation only (manual)
 
