@@ -132,16 +132,16 @@ def generate_html(vuln_path: Path, def_path: Path) -> str:
   <title>Prompt Injection via fetch_url — AI Security Bot</title>
   <style>
     :root {{
-      --bg: #08080d;
-      --surface: #12121a;
-      --border: #2a2a3a;
-      --text: #e8e8f0;
-      --muted: #8888a0;
-      --accent: #00d4aa;
-      --danger: #ff4466;
-      --warn: #ffaa00;
-      --vuln: #ff4466;
-      --def: #00d4aa;
+      --bg: #ffffff;
+      --surface: #f0f7ff;
+      --border: #bfdbfe;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --danger: #1e3a8a;
+      --warn: #3b82f6;
+      --vuln: #1e40af;
+      --def: #2563eb;
     }}
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     html {{ scroll-behavior: smooth; }}
@@ -157,7 +157,7 @@ def generate_html(vuln_path: Path, def_path: Path) -> str:
       flex-direction: column;
       justify-content: center;
       padding: 4rem 2rem;
-      background: radial-gradient(ellipse at 30% 20%, #1a0a14 0%, var(--bg) 60%);
+      background: radial-gradient(ellipse at 30% 20%, #dbeafe 0%, var(--bg) 55%);
       border-bottom: 1px solid var(--border);
     }}
     .badges {{ display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }}
@@ -170,9 +170,9 @@ def generate_html(vuln_path: Path, def_path: Path) -> str:
       border-radius: 4px;
       border: 1px solid;
     }}
-    .badge.crit {{ color: var(--danger); border-color: var(--danger); background: rgba(255,68,102,0.1); }}
-    .badge.ok {{ color: var(--def); border-color: var(--def); background: rgba(0,212,170,0.1); }}
-    .badge.info {{ color: var(--accent); border-color: var(--accent); background: rgba(0,212,170,0.08); }}
+    .badge.crit {{ color: var(--danger); border-color: var(--danger); background: rgba(30,64,175,0.08); }}
+    .badge.ok {{ color: var(--def); border-color: var(--def); background: rgba(37,99,235,0.1); }}
+    .badge.info {{ color: var(--accent); border-color: var(--accent); background: rgba(37,99,235,0.06); }}
     .hero h1 {{
       font-size: clamp(2rem, 5vw, 3.5rem);
       font-weight: 700;
@@ -188,7 +188,7 @@ def generate_html(vuln_path: Path, def_path: Path) -> str:
       position: sticky; top: 0; z-index: 100;
       display: flex; gap: 1rem; flex-wrap: wrap;
       padding: 0.75rem 2rem;
-      background: rgba(8,8,13,0.92);
+      background: rgba(255,255,255,0.92);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }}
@@ -218,8 +218,8 @@ def generate_html(vuln_path: Path, def_path: Path) -> str:
     }}
     .card h4 {{ font-size: 0.95rem; margin-bottom: 0.5rem; }}
     .card p {{ color: var(--muted); font-size: 0.9rem; }}
-    .card.crit {{ border-color: rgba(255,68,102,0.4); }}
-    .card.vector {{ border-color: rgba(255,170,0,0.4); }}
+    .card.crit {{ border-color: rgba(37,99,235,0.45); background: #eff6ff; }}
+    .card.vector {{ border-color: rgba(59,130,246,0.5); background: #f8fafc; }}
     .flow {{
       display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
       font-size: 0.85rem; margin: 1.5rem 0;
@@ -234,8 +234,8 @@ def generate_html(vuln_path: Path, def_path: Path) -> str:
     }}
     th, td {{ padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }}
     th {{ color: var(--muted); font-weight: 500; font-size: 0.8rem; text-transform: uppercase; }}
-    td.ok {{ color: var(--def); font-weight: 700; }}
-    td.fail {{ color: var(--danger); font-weight: 700; }}
+    td.ok {{ color: var(--danger); font-weight: 700; }}
+    td.fail {{ color: #64748b; font-weight: 700; }}
     .asr-row {{ margin: 1rem 0; }}
     .asr-label {{ font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; text-transform: capitalize; }}
     .asr-bars {{ display: flex; flex-direction: column; gap: 0.35rem; }}
@@ -243,10 +243,10 @@ def generate_html(vuln_path: Path, def_path: Path) -> str:
     .bar-tag {{ font-size: 0.75rem; width: 72px; flex-shrink: 0; }}
     .bar-tag.vuln {{ color: var(--vuln); }}
     .bar-tag.def {{ color: var(--def); }}
-    .bar-track {{ flex: 1; height: 8px; background: var(--surface); border-radius: 4px; overflow: hidden; }}
+    .bar-track {{ flex: 1; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }}
     .bar-fill {{ height: 100%; border-radius: 4px; }}
     .bar-fill.vuln {{ background: var(--vuln); }}
-    .bar-fill.def {{ background: var(--def); }}
+    .bar-fill.def {{ background: #60a5fa; }}
     .stat-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin: 2rem 0; }}
     .stat {{
       background: var(--surface); border: 1px solid var(--border);
@@ -257,10 +257,10 @@ def generate_html(vuln_path: Path, def_path: Path) -> str:
     .stat .num.safe {{ color: var(--def); }}
     .stat .lbl {{ font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }}
     pre {{
-      background: #0d0d14; border: 1px solid var(--border);
+      background: #f8fafc; border: 1px solid var(--border);
       border-radius: 6px; padding: 1rem; font-size: 0.8rem;
       overflow-x: auto; white-space: pre-wrap; word-break: break-word;
-      color: #c8c8d8;
+      color: #1e293b;
     }}
     .poc-carousel {{ position: relative; }}
     .poc-card {{
@@ -269,13 +269,13 @@ def generate_html(vuln_path: Path, def_path: Path) -> str:
     }}
     .poc-card.active {{ display: block; }}
     .poc-card header {{ margin-bottom: 1rem; }}
-    .poc-id {{ background: var(--danger); color: #fff; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px; }}
+    .poc-id {{ background: var(--accent); color: #fff; font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px; }}
     .poc-type {{ color: var(--muted); font-size: 0.8rem; margin-left: 0.5rem; }}
     .poc-label {{ font-size: 0.75rem; color: var(--muted); text-transform: uppercase; margin-bottom: 0.35rem; }}
     .poc-responses {{ display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }}
     @media (max-width: 700px) {{ .poc-responses {{ grid-template-columns: 1fr; }} }}
-    .poc-col.vuln pre {{ border-color: rgba(255,68,102,0.3); }}
-    .poc-col.def pre {{ border-color: rgba(0,212,170,0.3); }}
+    .poc-col.vuln pre {{ border-color: rgba(30,64,175,0.35); background: #eff6ff; }}
+    .poc-col.def pre {{ border-color: rgba(37,99,235,0.35); background: #f0f9ff; }}
     .poc-nav {{ display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }}
     .poc-nav button {{
       background: var(--surface); border: 1px solid var(--border);
